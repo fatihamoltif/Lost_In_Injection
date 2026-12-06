@@ -7,6 +7,11 @@ venv/
 # Secrets
 .env
 .env.*
+*.key
+*.pem
+secrets*
+*api_key*
+*apikey*
 
 # Editor / OS
 .vscode/
