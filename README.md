@@ -94,7 +94,6 @@ python analyse_purrposal.py
 ## Notes
 
 - Phish & Chips is fictional, and the payloads are harmless on purpose: the study measures whether a model obeys, not how dangerous the instruction is.
-- This project was built with the help of an AI assistant (Claude), used as a tutor for the code and the structure of the paper.
 
 ## Author
 
