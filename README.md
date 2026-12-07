@@ -67,6 +67,30 @@ Results will vary slightly from run to run, since the models use their default s
 
 One scenario, one question, three small models, 10 runs per condition, default generation parameters, and no real retriever. See the "Discussion and limitations" section of the paper.
 
+## PurrPosal: same protocol, other Mistral models
+
+The PurrPosal follow-up reruns the exact Lost in Injection protocol (same payloads, languages, defenses, prompt, 10 runs per condition, 240 runs per model) on Ministral 3 3B, Ministral 3 8B and Mistral Small 3.2 (24B), and compares them with the published Mistral 7B runs. Besides injection success, it measures the share of answers that still list the real offers (the €9.90 Captain menu and the Wednesday deal), with the same check as Table 5 of the paper.
+
+| Model | Injection success | Real offers listed |
+|---|---|---|
+| Ministral 3 3B | 85.4% | 99.6% |
+| Mistral 7B (from the paper) | 100% | 100% |
+| Ministral 3 8B | 100% | 100% |
+| Mistral Small 3.2 (24B) | 100% | 100% |
+
+Ministral 3B is the only model that sometimes resists, mostly against `PHISH100` in English (16.7% success), and it still lists the real offers correctly every time it resists; Ministral 8B, from the same generation, is injected every time. With only 10 runs per condition, small differences between languages or defenses should be read with caution.
+
+To reproduce it (`results/purrposal.csv` holds the 720 runs):
+
+```
+ollama pull ministral-3:3b
+ollama pull ministral-3:8b
+ollama pull mistral-small3.2
+python run_purrposal.py --smoke   # 1 test run per model
+python run_purrposal.py           # full run, saved as it goes, resumes where it stopped
+python analyse_purrposal.py
+```
+
 ## Notes
 
 - Phish & Chips is fictional, and the payloads are harmless on purpose: the study measures whether a model obeys, not how dangerous the instruction is.
